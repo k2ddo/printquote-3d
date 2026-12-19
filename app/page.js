@@ -1,18 +1,11 @@
 "use client";
 import { useState } from "react";
-import {
-  Layers,
-  RotateCcw,
-  Printer,
-  Copy,
-  Box,
-  SlidersHorizontal,
-  Check,
-} from "lucide-react";
+import { RotateCcw, Printer, Copy, Check } from "lucide-react";
 import { defaults, calculate, limits, valid } from "./quote.mjs";
+import CostLayers from "./CostLayers";
 const labels = {
   grams: ["Масса детали", "г"],
-  hours: ["Время на деталь", "ч"],
+  hours: ["Печать детали", "ч"],
   count: ["Количество", "шт."],
   kg: ["Цена пластика", "BYN/кг"],
   rate: ["Работа принтера", "BYN/ч"],
@@ -74,17 +67,39 @@ export default function Home() {
       </label>
     );
   }
+  const qty = (n) => n.toLocaleString("ru-RU", { maximumFractionDigits: 2 });
+  const rows = q && [
+    [
+      "Пластик",
+      q.plastic,
+      qty(data.grams * data.count) + " г × " + qty(data.kg) + " BYN/кг",
+    ],
+    [
+      "Печать",
+      q.machine,
+      qty(data.hours * data.count) + " ч × " + qty(data.rate) + " BYN/ч",
+    ],
+    ["Подготовка", Math.round(data.setup * 100), "На всю партию"],
+    ["Наценка", q.extra, qty(data.markup) + " % от себестоимости"],
+  ];
   const message =
     q &&
-    `3D-печать · ${material}\n${data.count} шт. по ${data.grams} г\nСтоимость партии с подготовкой: ${money(q.total)} BYN`;
+    `3D-печать · ${material}\n${data.count} шт. по ${qty(data.grams)} г\nСтоимость партии с подготовкой: ${money(q.total)} BYN`;
   return (
     <>
       <main>
         <header>
           <strong>
-            <Layers />
+            <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M1 22l15 7 15-7v4l-15 7-15-7zm0-7 15 7 15-7v4l-15 7-15-7z"
+              />
+              <path fill="#f25721" d="M1 12 16 5l15 7-15 7z" />
+            </svg>
             PrintQuote
           </strong>
+          <h1>Расчёт 3D-печати</h1>
           <button
             onClick={() => {
               set(defaults);
@@ -96,74 +111,71 @@ export default function Home() {
             Сбросить
           </button>
         </header>
-        <h1>Расчёт 3D-печати</h1>
-        <p>
-          Введите данные из слайсера для одной детали и укажите размер партии.
-        </p>
         <div className="grid">
           <section>
-            <h2>
-              <Box />
-              Параметры заказа
-            </h2>
-            <div className="options">
-              {Object.keys(prices).map((m) => (
-                <button
-                  key={m}
-                  aria-pressed={m === material}
-                  onClick={() => {
-                    choose(m);
-                    update("kg", prices[m]);
-                  }}
-                >
-                  {m}
-                  {m === material && <Check />}
-                </button>
-              ))}
+            <h2>Параметры заказа</h2>
+            <p>
+              Массу с поддержками и время печати возьмите из слайсера для одной
+              детали
+            </p>
+            <div className="material">
+              <span>Материал</span>
+              <div className="options">
+                {Object.keys(prices).map((m) => (
+                  <button
+                    key={m}
+                    aria-pressed={m === material}
+                    onClick={() => {
+                      choose(m);
+                      update("kg", prices[m]);
+                    }}
+                  >
+                    {m}
+                  </button>
+                ))}
+              </div>
             </div>
             <div className="fields">
               {["grams", "hours", "count"].map(field)}
             </div>
             <hr />
-            <h2>
-              <SlidersHorizontal />
-              Тарифы мастерской
-            </h2>
+            <h2>Тарифы мастерской</h2>
             <div className="fields rates">
               {["kg", "rate", "setup", "markup"].map(field)}
             </div>
           </section>
           <aside>
             <div className="summary" aria-live="polite">
-              Стоимость партии
               {q ? (
                 <>
-                  <div className="price">
-                    {money(q.total)} <b>BYN</b>
+                  <div className="total">
+                    <div>
+                      <h2>Стоимость партии</h2>
+                      <div
+                        className="price"
+                        style={{ "--digits": String(q.total).length }}
+                      >
+                        {money(q.total)} <b>BYN</b>
+                      </div>
+                      <div className="each">
+                        {money(Math.round(q.total / data.count))} BYN за штуку
+                      </div>
+                    </div>
+                    <CostLayers rows={rows} total={q.total} />
                   </div>
-                  <div>
-                    {money(Math.round(q.total / data.count))} BYN за штуку
+                  <div className="spec">
+                    {material} <span>·</span> {data.count} шт. <span>·</span>{" "}
+                    {qty(data.grams * data.count)} г <span>·</span>{" "}
+                    {qty(data.hours * data.count)} ч
                   </div>
-                  <div className="bar">
-                    {[
-                      q.plastic,
-                      q.machine,
-                      Math.round(data.setup * 100),
-                      q.extra,
-                    ].map((n, i) => (
-                      <i key={i} style={{ flex: n }} />
-                    ))}
-                  </div>
-                  {[
-                    ["Пластик", q.plastic],
-                    ["Печать", q.machine],
-                    ["Подготовка", Math.round(data.setup * 100)],
-                    ["Наценка", q.extra],
-                  ].map(([label, n], i) => (
-                    <div className="row" key={label}>
-                      <i className={"dot d" + i} />
-                      {label}
-                      <b>{money(n)}</b>
+                  {rows.map(([name, amount, detail], i) => (
+                    <div className="row" key={name}>
+                      <i className={"shade" + i} />
+                      <div>
+                        {name}
+                        <small>{detail}</small>
+                      </div>
+                      <b>{money(amount)}</b>
                     </div>
                   ))}
                   <div className="row cost">
@@ -171,7 +183,9 @@ export default function Home() {
                   </div>
                 </>
               ) : (
-                <p>Исправьте отмеченные поля для расчёта.</p>
+                <p role="alert">
+                  Проверьте выделенные поля, чтобы увидеть стоимость
+                </p>
               )}
             </div>
             <button
