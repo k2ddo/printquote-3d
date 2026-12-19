@@ -1,0 +1,273 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f3f5f2;
+  color: #182f2c;
+  font:
+    16px Arial,
+    sans-serif;
+}
+main {
+  width: min(1020px, 92%);
+  margin: auto;
+  padding: 24px 0 42px;
+}
+header,
+strong,
+button,
+h2,
+.input,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header {
+  justify-content: space-between;
+  border-bottom: 1px solid #d6ded9;
+  padding-bottom: 18px;
+}
+strong {
+  font-size: 23px;
+  letter-spacing: -1px;
+}
+strong svg {
+  background: #12483d;
+  color: #c7fc77;
+  padding: 6px;
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+}
+button {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font: 600 15px Arial;
+  justify-content: center;
+  padding: 12px;
+  border-radius: 10px;
+}
+button:hover {
+  background: #e2ebe6;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button svg {
+  width: 17px;
+  height: 17px;
+}
+h1 {
+  font-size: clamp(30px, 4vw, 44px);
+  letter-spacing: -1.6px;
+  margin: 32px 0 10px;
+}
+p {
+  color: #566a64;
+  margin: 0 0 26px;
+  line-height: 1.45;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1.52fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+section,
+aside {
+  border-radius: 22px;
+  padding: 30px;
+  background: white;
+  border: 1px solid #dfe6e2;
+  min-width: 0;
+}
+h2 {
+  font-size: 21px;
+  margin: 0 0 22px;
+  letter-spacing: -0.5px;
+}
+h2 svg {
+  color: #258267;
+}
+.options,
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.options {
+  margin-bottom: 22px;
+}
+.options button,
+.input {
+  border: 1px solid #d4dfd9;
+}
+button[aria-pressed="true"] {
+  border-color: #268366;
+  background: #edf9ef;
+  color: #116049;
+}
+label,
+.input {
+  font-size: 14px;
+  color: #51665f;
+  min-width: 0;
+}
+.input {
+  margin-top: 8px;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.input:focus-within {
+  outline: 2px solid #268366;
+}
+input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  font: 600 18px Arial;
+  color: #18342b;
+  outline: none;
+}
+small {
+  color: #aa3123;
+}
+hr {
+  margin: 26px 0;
+  border: none;
+  border-top: 1px solid #dde5e2;
+}
+.rates {
+  grid-template-columns: 1fr 1fr;
+  row-gap: 20px;
+}
+aside {
+  background: #113831;
+  color: #e5f1ea;
+  border: none;
+  padding-bottom: 15px;
+}
+.price {
+  font-size: clamp(32px, 4.6vw, 54px);
+  font-weight: bold;
+  letter-spacing: -2px;
+  color: white;
+  margin: 10px 0 4px;
+  overflow-wrap: anywhere;
+}
+.price b {
+  font-size: 22px;
+  letter-spacing: 0;
+  color: #cbfa87;
+}
+.bar {
+  margin: 26px 0 22px;
+  display: flex;
+  border-radius: 5px;
+  height: 9px;
+  overflow: hidden;
+}
+i {
+  background: #c5f979;
+}
+i:nth-child(2),
+.d1 {
+  background: #68daca;
+}
+i:nth-child(3),
+.d2 {
+  background: #ffd098;
+}
+i:nth-child(4),
+.d3 {
+  background: #b6afff;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.row {
+  margin: 15px 0;
+  font-size: 15px;
+}
+.row b {
+  margin-left: auto;
+}
+.cost {
+  border-top: 1px solid #45655e;
+  padding: 18px 0 10px;
+  flex-wrap: wrap;
+}
+aside button,
+textarea {
+  width: 100%;
+}
+aside button:hover {
+  background: #28544b;
+}
+.primary,
+.primary:hover {
+  color: #143b32;
+  background: #c5f979;
+  padding: 16px 4px;
+  margin-bottom: 6px;
+}
+.primary:hover {
+  background: #dcffaa;
+}
+textarea {
+  height: 100px;
+}
+article {
+  display: none;
+}
+@media (max-width: 850px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  section,
+  aside {
+    padding: 20px;
+  }
+  .fields {
+    grid-template-columns: 1fr 1fr;
+  }
+  .options,
+  .fields {
+    gap: 12px;
+  }
+  .options button {
+    padding: 11px 2px;
+  }
+  .input {
+    padding: 10px 7px;
+    font-size: 12px;
+  }
+  label {
+    font-size: 13px;
+  }
+}
+@media print {
+  body {
+    background: white;
+  }
+  main {
+    display: none;
+  }
+  article {
+    display: block;
+    white-space: pre-line;
+  }
+  p {
+    color: black;
+    font-size: 18pt;
+  }
+}
